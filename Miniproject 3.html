@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Projects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+            text-align: center;
+        }
+        .box {
+            max-width: 400px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #43a047;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .box {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 10px 20px;
+            background: #FF9800;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #F57C00;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Mini Project 1: Login System -->
+<h1>Mini Project 1 : Simple Login System</h1>
+<div class="box">
+    <h2>Simple Login System</h2>
+    <button onclick="login()">Login</button>
+    <div class="result" id="loginResult"></div>
+</div>
+
+<!-- Mini Project 2: Traffic Light -->
+<h1>Mini Project 2: Traffic Light System</h1>
+<div class="box">
+    <h2>Traffic Light System</h2>
+    <p>Click the button and enter a traffic light color (red, yellow, green)</p>
+    <button onclick="checkTrafficLight()">Check Traffic Rule</button>
+    <div class="result" id="trafficResult"></div>
+</div>
+
+<!-- Mini Project 3: Number Guessing Game -->
+<h1>Mini Project 3: Number Guessing Game</h1>
+<div class="box">
+    <h2>Number Guessing Game</h2>
+    <p>Guess a number between 1 and 10</p>
+    <input type="number" id="guess" placeholder="Enter your guess">
+    <button onclick="checkGuess()">Check Guess</button>
+    <div class="result" id="guessResult"></div>
+</div>
+<!-- miniproject 4 -->
+ <div class="box">
+    <h2>Age Eligibility Checker</h2>
+    <p>Click the button to enter your age and see your eligibility.</p>
+    <button onclick="checkEligibility()">Check Eligibility</button>
+    <div class="result" id="eligibilityResult"></div>
+</div>
+<!-- miniproject 5 -->
+ <h1>Mini Project 5: Grading System with Remarks</h1>
+ <div class="box">
+    <h2>Grading System with Remarks</h2>
+    <p>Click the button to enter your marks (0–100)</p>
+    <button onclick="calculateGrade()">Check Grade</button>
+    <div class="result" id="gradeResult"></div>
+</div>
+<!-- miniproject 6 -->
+ <h1>Mini Project 6: Rock-Paper-Scissors Game (1 Player vs Computer)</h1>
+ <div class="box">
+    <h2>Rock-Paper-Scissors Game</h2>
+    <p>Choose your move:</p>
+    <button onclick="playGame('rock')">Rock 🪨</button>
+    <button onclick="playGame('paper')">Paper 📄</button>
+    <button onclick="playGame('scissors')">Scissors ✂️</button>
+
+    <div class="result" id="gameResult"></div>
+</div>
+<script>
+    // Mini Project 1: Login System
+    function login() {
+        const storedUsername = "admin";
+        const storedPassword = "12345";
+
+        const username = prompt("Enter username:");
+        const password = prompt("Enter password:");
+
+        if(username === storedUsername && password === storedPassword) {
+            document.getElementById("loginResult").innerText = "Login Successful ✅";
+        } else {
+            document.getElementById("loginResult").innerText = "Invalid Credentials ❌";
+        }
+    }
+
+    // Mini Project 2: Traffic Light
+    function checkTrafficLight() {
+        let color = prompt("Enter traffic light color (red, yellow, green):");
+        const resultDiv = document.getElementById("trafficResult");
+
+        if (!color) {
+            resultDiv.innerText = "No color entered!";
+            resultDiv.style.color = "orange";
+            return;
+        }
+
+        color = color.trim().toLowerCase();
+        let message = "", colorStyle = "";
+
+        switch(color) {
+            case "red":
+                message = "Stop! 🛑";
+                colorStyle = "red";
+                break;
+            case "yellow":
+                message = "Slow down! ⚠️";
+                colorStyle = "goldenrod";
+                break;
+            case "green":
+                message = "Go! ✅";
+                colorStyle = "green";
+                break;
+            default:
+                message = "Invalid color! ❌";
+                colorStyle = "gray";
+        }
+
+        resultDiv.innerText = message;
+        resultDiv.style.color = colorStyle;
+    }
+
+    // Mini Project 3: Number Guessing Game
+    const randomNumber = Math.floor(Math.random() * 10) + 1;
+    console.log("Random Number (for testing):", randomNumber);
+
+    function checkGuess() {
+        const userGuess = Number(document.getElementById("guess").value);
+        const resultDiv = document.getElementById("guessResult");
+
+        if (!userGuess || userGuess < 1 || userGuess > 10) {
+            resultDiv.innerText = "Please enter a number between 1 and 10!";
+            resultDiv.style.color = "orange";
+            return;
+        }
+
+        if (userGuess === randomNumber) {
+            resultDiv.innerText = `🎉 Correct! The number was ${randomNumber}.`;
+            resultDiv.style.color = "green";
+        } else if (userGuess < randomNumber) {
+            resultDiv.innerText = "Too low! Try again.";
+            resultDiv.style.color = "blue";
+        } else {
+            resultDiv.innerText = "Too high! Try again.";
+            resultDiv.style.color = "red";
+        }
+    }
+    // miniproject 4
+    function checkEligibility() {
+        let age = Number(prompt("Enter your age:"));
+        const resultDiv = document.getElementById("eligibilityResult");
+        let messages = [];
+
+        if (isNaN(age) || age <= 0) {
+            resultDiv.innerText = "Please enter a valid age!";
+            resultDiv.style.color = "red";
+            return;
+        }
+
+        if (age >= 25) {
+            messages.push("✅ You can rent a car.");
+            messages.push("✅ You can drink alcohol.");
+            messages.push("✅ You are eligible to vote.");
+        } else if (age >= 21) {
+            messages.push("✅ You can drink alcohol.");
+            messages.push("✅ You are eligible to vote.");
+        } else if (age >= 18) {
+            messages.push("✅ You are eligible to vote.");
+        } else {
+            messages.push("❌ You are not eligible for these activities.");
+        }
+
+        resultDiv.innerHTML = messages.join("<br>");
+        resultDiv.style.color = "green";
+    }
+    // miniproject 5
+    function calculateGrade() {
+        let marks = Number(prompt("Enter your marks (0-100):"));
+        const resultDiv = document.getElementById("gradeResult");
+        let grade = "";
+        let remark = "";
+
+        if (isNaN(marks) || marks < 0 || marks > 100) {
+            resultDiv.innerText = "Please enter a valid number between 0 and 100!";
+            resultDiv.style.color = "red";
+            return;
+        }
+
+        if (marks >= 90) {
+            grade = "A+";
+            remark = "Excellent";
+        } else if (marks >= 80) {
+            grade = "A";
+            remark = "Good";
+        } else if (marks >= 70) {
+            grade = "B";
+            remark = "Average";
+        } else if (marks >= 60) {
+            grade = "C";
+            remark = "Poor";
+        } else {
+            grade = "F";
+            remark = "Fail";
+        }
+
+        resultDiv.innerHTML = `🎓 Grade: ${grade}<br>📌 Remark: ${remark}`;
+        resultDiv.style.color = "green";
+    }
+    // miniproject 6
+     function playGame(playerChoice) {
+        const options = ["rock", "paper", "scissors"];
+        const computerChoice = options[Math.floor(Math.random() * options.length)];
+
+        let result = "";
+
+        if (playerChoice === computerChoice) {
+            result = "It's a tie! 🤝";
+        } else if (
+            (playerChoice === "rock" && computerChoice === "scissors") ||
+            (playerChoice === "paper" && computerChoice === "rock") ||
+            (playerChoice === "scissors" && computerChoice === "paper")
+        ) {
+            result = "You win! 🎉";
+        } else {
+            result = "Computer wins! 💻";
+        }
+
+        document.getElementById("gameResult").innerHTML = `
+            Your choice: ${playerChoice} <br>
+            Computer choice: ${computerChoice} <br>
+            Result: ${result}
+        `;
+    }
+</script>
+
+</body>
+</html>
